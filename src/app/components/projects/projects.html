@@ -1,47 +1,48 @@
 <section id="projects" class="projects-section">
-  <!-- Header -->
   <div class="proj-header">
-    <div>
+    <img class="pond-art" src="/autumn-pond.webp" alt="" width="950" height="1187" loading="lazy">
+    <div class="proj-heading">
       <span class="section-tag">My Work</span>
       <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
       <p class="proj-subtitle">A collection of enterprise applications I've built and contributed to</p>
     </div>
   </div>
 
-  <!-- Projects grid -->
-  <div class="projects-grid">
-    @for (project of projects; track project.name) {
-      <div class="project-card"
-           [style.--project-accent]="project.color">
-        <!-- Top row -->
-        <div class="card-top">
-          <div class="project-icon" [style.boxShadow]="'0 8px 20px ' + project.color + '33'">
-            <span>{{ project.icon }}</span>
+  <div class="projects-details">
+    <div class="projects-grid">
+      @for (project of projects; track project.name) {
+        <div class="project-card"
+             [attr.data-reveal]="$even ? 'up' : 'in'">
+          <!-- Top row -->
+          <div class="card-top">
+            <div class="project-icon" [style.boxShadow]="'0 8px 20px ' + project.color + '33'">
+              <span>{{ project.icon }}</span>
+            </div>
+            <span class="project-status">
+              {{ project.status }}
+            </span>
           </div>
-          <span class="project-status">
-            {{ project.status }}
-          </span>
+
+          <!-- Content -->
+          <h3 class="project-name">{{ project.name }}</h3>
+          <p class="project-subtitle-text">{{ project.subtitle }}</p>
+          <p class="project-desc">{{ project.description }}</p>
+
+          <!-- Tech stack -->
+          <div class="project-tech-wrap">
+            @for (tech of project.tech; track tech) {
+              <span class="project-tech">{{ tech }}</span>
+            }
+          </div>
+
         </div>
+      }
+    </div>
 
-        <!-- Content -->
-        <h3 class="project-name">{{ project.name }}</h3>
-        <p class="project-subtitle-text">{{ project.subtitle }}</p>
-        <p class="project-desc">{{ project.description }}</p>
-
-        <!-- Tech stack -->
-        <div class="project-tech-wrap">
-          @for (tech of project.tech; track tech) {
-            <span class="project-tech">{{ tech }}</span>
-          }
-        </div>
-
-      </div>
-    }
-  </div>
-
-  <!-- Coming soon notice -->
-  <div class="coming-soon">
-    <span class="cs-icon">✨</span>
-    <span>More projects coming soon...</span>
+    <!-- Coming soon notice -->
+    <div class="coming-soon">
+      <span class="cs-icon">✨</span>
+      <span>More projects coming soon...</span>
+    </div>
   </div>
 </section>

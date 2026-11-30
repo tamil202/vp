@@ -1,19 +1,19 @@
-.contact-section { background: #eeeffb; }
+.contact-section { background: #e8eddf; }
 .contact-header, .contact-body { max-width: var(--page); margin-inline: auto; }
 .contact-tagline { color: var(--muted); margin-top: .8rem; }
 .contact-body { margin-top: 2rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(1.25rem, 5vw, 4rem); }
 .contact-info-col { display: grid; align-content: start; gap: 1rem; color: var(--muted); }
 .contact-cards, .contact-form, .form-group { display: grid; gap: .65rem; }
-.contact-card, .availability-badge { display: flex; align-items: center; gap: .8rem; background: white; border: 1px solid var(--line); border-radius: .75rem; padding: .8rem; }
-a.contact-card:hover { border-color: var(--blue); }
+.contact-card, .availability-badge { display: flex; align-items: center; gap: .8rem; background: #fffbf2; border: 1px solid var(--line); border-radius: .75rem; padding: .8rem; }
+a.contact-card:hover { border-color: var(--accent); }
 .cc-info, .avail-text { display: grid; overflow-wrap: anywhere; }
 .cc-label, .avail-text strong { color: var(--ink); font-weight: 700; }
 .cc-value, .avail-text span { font-size: .85rem; }
 .cc-arrow { margin-left: auto; }
 .avail-dot { background: #26845b; width: .6rem; height: .6rem; border-radius: 50%; }
 .social-links { display: flex; gap: .55rem; }
-.social-link { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .6rem; background: white; border: 1px solid var(--line); color: var(--blue); font-weight: 750; }
-.form-card { border: 1px solid var(--line); border-radius: 1.15rem; background: white; padding: clamp(1rem, 3vw, 2rem); box-shadow: 0 6px 0 #dddff4; }
+.social-link { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .6rem; background: #fffbf2; border: 1px solid var(--line); color: var(--accent); font-weight: 750; }
+.form-card { border: 1px solid var(--line); border-radius: 1.15rem; background: #fffbf2; padding: clamp(1rem, 3vw, 2rem); box-shadow: 0 6px 0 #d0dac7; }
 .form-title { margin-bottom: 1rem; font-size: 1.35rem; font-weight: 750; }
 .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .form-group label { font-size: .86rem; font-weight: 650; }

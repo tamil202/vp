@@ -1,6 +1,6 @@
 <section id="skills" class="skills-section">
   <!-- Section header -->
-  <div class="skills-header">
+  <div class="skills-header" data-reveal="in">
     <div>
       <span class="section-tag">My Expertise</span>
       <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
@@ -13,9 +13,9 @@
   <!-- Skills grid -->
   <div class="skills-grid">
     @for (group of skillGroups; track group.title) {
-      <div class="skill-group-card">
+      <article class="skill-group-card" data-reveal="up" [style.--skill-accent]="group.color">
         <div class="sg-header">
-          <span class="sg-icon">{{ group.icon }}</span>
+          <span class="sg-icon" aria-hidden="true">{{ group.icon }}</span>
           <h3 class="sg-title">{{ group.title }}</h3>
         </div>
         <div class="sg-skills">
@@ -25,7 +25,7 @@
                 <span class="skill-name">{{ skill.name }}</span>
                 <span class="skill-percent">{{ skill.level }}%</span>
               </div>
-              <div class="skill-bar-track">
+              <div class="skill-bar-track" aria-hidden="true">
                 <div class="skill-bar-fill"
                      [style.width.%]="skill.level">
                 </div>
@@ -33,12 +33,12 @@
             </div>
           }
         </div>
-      </div>
+      </article>
     }
   </div>
 
   <!-- Additional tech badges -->
-  <div class="tech-badges-wrap">
+  <div class="tech-badges-wrap" data-reveal="in">
     <h3 class="badges-title">Also Working With</h3>
     <div class="tech-badges">
       @for (badge of techBadges; track badge) {

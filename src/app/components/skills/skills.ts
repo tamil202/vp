@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-interface Skill { name: string; level: number; color: string; }
+interface Skill { name: string; level: number; }
 interface SkillGroup { title: string; icon: string; color: string; skills: Skill[]; }
 
 @Component({
@@ -15,45 +15,45 @@ export class SkillsComponent {
 
   skillGroups: SkillGroup[] = [
     {
-      title: 'Frontend', icon: '🎨', color: '#f472b6',
+      title: 'Frontend', icon: '🎨', color: '#346e61',
       skills: [
-        { name: 'Angular', level: 92, color: '#f472b6' },
-        { name: 'TypeScript', level: 90, color: '#a855f7' },
-        { name: 'RxJS / NgRx', level: 85, color: '#ec4899' },
-        { name: 'Angular Signals', level: 82, color: '#8b5cf6' },
-        { name: 'HTML5 / CSS3', level: 90, color: '#f472b6' },
-        { name: 'Tailwind CSS', level: 85, color: '#a855f7' }
+        { name: 'Angular', level: 92 },
+        { name: 'TypeScript', level: 90 },
+        { name: 'RxJS / NgRx', level: 85 },
+        { name: 'Angular Signals', level: 82 },
+        { name: 'HTML5 / CSS3', level: 90 },
+        { name: 'Tailwind CSS', level: 85 }
       ]
     },
     {
-      title: 'Backend', icon: '⚙️', color: '#a855f7',
+      title: 'Backend', icon: '⚙️', color: '#955130',
       skills: [
-        { name: 'NestJS', level: 88, color: '#a855f7' },
-        { name: 'Node.js', level: 85, color: '#8b5cf6' },
-        { name: 'REST API Design', level: 90, color: '#ec4899' },
-        { name: 'Express.js', level: 80, color: '#f472b6' },
-        { name: 'JWT Auth', level: 85, color: '#a855f7' },
-        { name: 'Socket.io', level: 75, color: '#8b5cf6' }
+        { name: 'NestJS', level: 88 },
+        { name: 'Node.js', level: 85 },
+        { name: 'REST API Design', level: 90 },
+        { name: 'Express.js', level: 80 },
+        { name: 'JWT Auth', level: 85 },
+        { name: 'Socket.io', level: 75 }
       ]
     },
     {
-      title: 'Database & DevOps', icon: '🗄️', color: '#8b5cf6',
+      title: 'Database & DevOps', icon: '🗄️', color: '#536f37',
       skills: [
-        { name: 'MySQL', level: 87, color: '#8b5cf6' },
-        { name: 'Prisma ORM', level: 83, color: '#a855f7' },
-        { name: 'Sequelize ORM', level: 80, color: '#ec4899' },
-        { name: 'Redis', level: 78, color: '#f472b6' },
-        { name: 'Git / GitHub', level: 88, color: '#8b5cf6' },
-        { name: 'Database Design', level: 85, color: '#a855f7' }
+        { name: 'MySQL', level: 87 },
+        { name: 'Prisma ORM', level: 83 },
+        { name: 'Sequelize ORM', level: 80 },
+        { name: 'Redis', level: 78 },
+        { name: 'Git / GitHub', level: 88 },
+        { name: 'Database Design', level: 85 }
       ]
     },
     {
-      title: 'AI Tools', icon: '🤖', color: '#ec4899',
+      title: 'AI Tools', icon: '🤖', color: '#934856',
       skills: [
-        { name: 'Claude Code', level: 90, color: '#f472b6' },
-        { name: 'Codex', level: 85, color: '#a855f7' },
-        { name: 'Gemini CLI', level: 82, color: '#8b5cf6' },
-        { name: 'Antigravity', level: 78, color: '#ec4899' }
+        { name: 'Claude Code', level: 90 },
+        { name: 'Codex', level: 85 },
+        { name: 'Gemini CLI', level: 82 },
+        { name: 'Antigravity', level: 78 }
       ]
     }
   ];

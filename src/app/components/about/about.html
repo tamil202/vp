@@ -1,7 +1,7 @@
 <section id="about" class="about-section">
   <div class="about-container">
     <!-- Left: Profile visual -->
-    <div class="about-visual">
+    <div class="about-visual" data-reveal="right">
       <div class="profile-frame" aria-hidden="true">
         <span class="profile-initials">VP</span>
       </div>
@@ -19,7 +19,7 @@
     </div>
 
     <!-- Right: Content -->
-    <div class="about-content">
+    <div class="about-content" data-reveal="left">
       <div>
         <span class="section-tag">About Me</span>
         <h2 class="section-title">
@@ -75,7 +75,7 @@
   <!-- Stats row -->
   <div class="about-stats">
     @for (stat of stats; track $index) {
-      <div class="stat-card">
+      <div class="stat-card" data-reveal="up">
         <span class="stat-icon">{{ stat.icon }}</span>
         <div class="stat-number">
           <span class="stat-val">{{ stat.value }}</span>

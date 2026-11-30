@@ -1,40 +1,23 @@
 <section id="experience" class="exp-section">
-  <div class="exp-bg" aria-hidden="true" [appParallax]="0.15">
-    <div class="exp-orb exp-orb-1"></div>
-    <div class="exp-orb exp-orb-2"></div>
-  </div>
-
-  <app-tech-icons variant="experience"></app-tech-icons>
-
   <!-- Header -->
   <div class="exp-header">
-    <div class="reveal">
+    <div>
       <span class="section-tag">My Journey</span>
       <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
-      <div class="section-divider center"></div>
     </div>
   </div>
 
   <!-- Timeline -->
   <div class="timeline-wrap">
-    <div class="timeline-line">
-      <div class="timeline-line-fill"></div>
-    </div>
 
     @for (exp of experiences; track $index) {
-      <div class="timeline-item reveal-left"
-           [style.transitionDelay]="($index * 0.15) + 's'">
-
-        <!-- Timeline dot -->
-        <div class="timeline-dot" [style.background]="exp.color" [style.boxShadow]="'0 0 0 6px ' + exp.color + '22, 0 0 20px ' + exp.color + '44'">
-          <div class="dot-pulse" [style.background]="exp.color"></div>
-        </div>
+      <div class="timeline-item">
 
         <!-- Card -->
         <div class="exp-card">
           <!-- Top: period + type -->
           <div class="exp-card-top">
-            <span class="exp-period" [style.color]="exp.color">{{ exp.period }}</span>
+            <span class="exp-period">{{ exp.period }}</span>
             <span class="exp-type">{{ exp.type }}</span>
           </div>
 
@@ -45,18 +28,15 @@
             {{ exp.company }}
           </div>
 
-          <!-- Divider -->
-          <div class="exp-divider" [style.background]="'linear-gradient(90deg,' + exp.color + ', transparent)'"></div>
-
           <!-- Points -->
           @for (group of exp.groups; track group.label) {
             @if (group.label) {
-              <h4 class="exp-group-label" [style.color]="exp.color">{{ group.label }}</h4>
+              <h4 class="exp-group-label">{{ group.label }}</h4>
             }
             <ul class="exp-points">
               @for (point of group.points; track $index) {
                 <li>
-                  <span class="point-dot" [style.background]="exp.color"></span>
+
                   {{ point }}
                 </li>
               }
@@ -66,7 +46,7 @@
           <!-- Tech tags -->
           <div class="exp-techs">
             @for (tech of exp.techs; track tech) {
-              <span class="exp-tech" [style.borderColor]="exp.color + '44'" [style.color]="exp.color">{{ tech }}</span>
+              <span class="exp-tech">{{ tech }}</span>
             }
           </div>
         </div>

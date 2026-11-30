@@ -34,7 +34,7 @@
       </button>
     </div>
 
-    <div class="chat-messages">
+    <div class="chat-messages" role="log" aria-label="Conversation">
       @for (msg of messages(); track $index) {
         <div class="chat-bubble" [class.user]="msg.role === 'user'" [class.bot]="msg.role === 'bot'">
           {{ msg.text }}
@@ -59,6 +59,7 @@
         type="text"
         [(ngModel)]="inputText"
         name="chatInput"
+        aria-label="Ask a question"
         placeholder="Ask a question…"
         autocomplete="off">
       <button type="submit" class="chat-send" [disabled]="!inputText.trim()" aria-label="Send message">

@@ -1,7 +1,5 @@
-import { Component, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TechIconsComponent } from '../tech-icons/tech-icons';
-import { ParallaxDirective } from '../../directives/parallax';
 
 interface ExperienceGroup {
   label: string;
@@ -13,7 +11,6 @@ interface Experience {
   role: string;
   company: string;
   type: string;
-  color: string;
   groups: ExperienceGroup[];
   techs: string[];
 }
@@ -21,13 +18,11 @@ interface Experience {
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [CommonModule, TechIconsComponent, ParallaxDirective],
+  imports: [CommonModule],
   templateUrl: './experience.html',
   styleUrl: './experience.css'
 })
-export class ExperienceComponent implements AfterViewInit, OnDestroy {
-  private observer: IntersectionObserver | null = null;
-  private lineObserver: IntersectionObserver | null = null;
+export class ExperienceComponent {
 
   experiences: Experience[] = [
     {
@@ -35,7 +30,6 @@ export class ExperienceComponent implements AfterViewInit, OnDestroy {
       role: 'Software Engineer',
       company: 'Stellar Innovation',
       type: 'Full-time',
-      color: '#f472b6',
       groups: [
         {
           label: 'Backend',
@@ -68,7 +62,6 @@ export class ExperienceComponent implements AfterViewInit, OnDestroy {
       role: 'Associate Software Engineer — Marketing Professional',
       company: 'Webberax',
       type: 'Full-time',
-      color: '#a855f7',
       groups: [
         {
           label: '',
@@ -83,33 +76,4 @@ export class ExperienceComponent implements AfterViewInit, OnDestroy {
       techs: ['PMTA', 'DKIM / SPF / DMARC', 'Mail Server Admin', 'Deliverability']
     }
   ];
-
-  ngAfterViewInit() {
-    this.observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('#experience .reveal, #experience .reveal-left, #experience .reveal-right, #experience .reveal-scale')
-      .forEach(el => this.observer!.observe(el));
-
-    const lineFill = document.querySelector('.timeline-line-fill');
-    if (lineFill) {
-      this.lineObserver = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          lineFill.classList.add('drawn');
-          this.lineObserver?.disconnect();
-        }
-      }, { threshold: 0.15 });
-      this.lineObserver.observe(lineFill);
-    }
-  }
-
-  ngOnDestroy() {
-    this.observer?.disconnect();
-    this.lineObserver?.disconnect();
-  }
 }

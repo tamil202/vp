@@ -1,35 +1,4 @@
 <footer class="footer">
-  <div class="footer-glow" aria-hidden="true"></div>
-
-  <!-- 5 floating Angular icons -->
-  <div class="ng-floats" aria-hidden="true">
-    <svg class="ng-icon ng-1" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="125,3 238,43 218,196 125,248 32,196 12,43" fill="#dd0031"/>
-      <polygon points="125,3 125,248 218,196 238,43" fill="#c3002f"/>
-      <path d="M125 30l-78 175h29l15-37h68l15 37h29L125 30zm0 53l25 58H100l25-58z" fill="white"/>
-    </svg>
-    <svg class="ng-icon ng-2" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="125,3 238,43 218,196 125,248 32,196 12,43" fill="#dd0031"/>
-      <polygon points="125,3 125,248 218,196 238,43" fill="#c3002f"/>
-      <path d="M125 30l-78 175h29l15-37h68l15 37h29L125 30zm0 53l25 58H100l25-58z" fill="white"/>
-    </svg>
-    <svg class="ng-icon ng-3" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="125,3 238,43 218,196 125,248 32,196 12,43" fill="#dd0031"/>
-      <polygon points="125,3 125,248 218,196 238,43" fill="#c3002f"/>
-      <path d="M125 30l-78 175h29l15-37h68l15 37h29L125 30zm0 53l25 58H100l25-58z" fill="white"/>
-    </svg>
-    <svg class="ng-icon ng-4" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="125,3 238,43 218,196 125,248 32,196 12,43" fill="#dd0031"/>
-      <polygon points="125,3 125,248 218,196 238,43" fill="#c3002f"/>
-      <path d="M125 30l-78 175h29l15-37h68l15 37h29L125 30zm0 53l25 58H100l25-58z" fill="white"/>
-    </svg>
-    <svg class="ng-icon ng-5" viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="125,3 238,43 218,196 125,248 32,196 12,43" fill="#dd0031"/>
-      <polygon points="125,3 125,248 218,196 238,43" fill="#c3002f"/>
-      <path d="M125 30l-78 175h29l15-37h68l15 37h29L125 30zm0 53l25 58H100l25-58z" fill="white"/>
-    </svg>
-  </div>
-
   <div class="footer-inner">
     <!-- Top row -->
     <div class="footer-top">
@@ -43,7 +12,7 @@
 
       <nav class="footer-nav">
         @for (link of navLinks; track link) {
-          <a (click)="scrollTo(link)" class="footer-link">{{ link }}</a>
+          <a [href]="'#' + link.toLowerCase()" class="footer-link">{{ link }}</a>
         }
       </nav>
     </div>

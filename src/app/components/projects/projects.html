@@ -1,17 +1,9 @@
 <section id="projects" class="projects-section">
-  <div class="proj-bg" aria-hidden="true" [appParallax]="0.15">
-    <div class="proj-orb proj-orb-1"></div>
-    <div class="proj-orb proj-orb-2"></div>
-  </div>
-
-  <app-tech-icons variant="projects"></app-tech-icons>
-
   <!-- Header -->
   <div class="proj-header">
-    <div class="reveal">
+    <div>
       <span class="section-tag">My Work</span>
       <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-      <div class="section-divider center"></div>
       <p class="proj-subtitle">A collection of enterprise applications I've built and contributed to</p>
     </div>
   </div>
@@ -19,48 +11,36 @@
   <!-- Projects grid -->
   <div class="projects-grid">
     @for (project of projects; track project.name) {
-      <div class="project-card reveal-scale"
-           [style.transitionDelay]="(0.12 * $index) + 's'"
-           #card
-           (mousemove)="onCardMove($event, card)"
-           (mouseleave)="onCardLeave(card)">
-
-        <!-- Shine overlay -->
-        <div class="card-shine"></div>
-
-        <!-- Card gradient bg -->
-        <div class="card-gradient" [style.background]="project.gradient"></div>
-
+      <div class="project-card"
+           [style.--project-accent]="project.color">
         <!-- Top row -->
         <div class="card-top">
           <div class="project-icon" [style.boxShadow]="'0 8px 20px ' + project.color + '33'">
             <span>{{ project.icon }}</span>
           </div>
-          <span class="project-status" [style.color]="project.color" [style.borderColor]="project.color + '44'">
+          <span class="project-status">
             {{ project.status }}
           </span>
         </div>
 
         <!-- Content -->
-        <h3 class="project-name" [style.color]="project.color">{{ project.name }}</h3>
+        <h3 class="project-name">{{ project.name }}</h3>
         <p class="project-subtitle-text">{{ project.subtitle }}</p>
         <p class="project-desc">{{ project.description }}</p>
 
         <!-- Tech stack -->
         <div class="project-tech-wrap">
           @for (tech of project.tech; track tech) {
-            <span class="project-tech" [style.borderColor]="project.color + '33'" [style.color]="project.color">{{ tech }}</span>
+            <span class="project-tech">{{ tech }}</span>
           }
         </div>
 
-        <!-- Card bottom line -->
-        <div class="card-bottom-line" [style.background]="'linear-gradient(90deg, ' + project.color + ', transparent)'"></div>
       </div>
     }
   </div>
 
   <!-- Coming soon notice -->
-  <div class="coming-soon reveal">
+  <div class="coming-soon">
     <span class="cs-icon">✨</span>
     <span>More projects coming soon...</span>
   </div>

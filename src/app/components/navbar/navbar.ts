@@ -1,4 +1,4 @@
-import { Component, HostListener, signal, OnInit } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,31 +8,26 @@ import { CommonModule } from '@angular/common';
   templateUrl: './navbar.html',
   styleUrl: './navbar.css'
 })
-export class NavbarComponent implements OnInit {
-  isScrolled = signal(false);
+export class NavbarComponent {
   isMobileOpen = signal(false);
   activeSection = signal('home');
 
   navLinks = [
     { id: 'home', label: 'Home' },
+    { id: 'projects', label: 'Projects' },
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
     { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' }
   ];
 
-  ngOnInit() {}
-
   @HostListener('window:scroll')
   onScroll() {
-    this.isScrolled.set(window.scrollY > 60);
     this.updateActiveSection();
   }
 
   updateActiveSection() {
-    const ids = ['home', 'about', 'skills', 'experience', 'projects', 'contact'];
-    for (const id of ids) {
+    for (const { id } of this.navLinks) {
       const el = document.getElementById(id);
       if (el) {
         const rect = el.getBoundingClientRect();
@@ -44,8 +39,8 @@ export class NavbarComponent implements OnInit {
     }
   }
 
-  scrollTo(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  @HostListener('document:keydown.escape')
+  closeMobile() {
     this.isMobileOpen.set(false);
   }
 

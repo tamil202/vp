@@ -11,11 +11,7 @@ export class FooterComponent {
 
   navLinks = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Contact'];
 
-  scrollTo(id: string) {
-    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: 'smooth' });
-  }
-
   scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   }
 }

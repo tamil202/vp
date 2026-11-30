@@ -1,7 +1,5 @@
-import { Component, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TechIconsComponent } from '../tech-icons/tech-icons';
-import { ParallaxDirective } from '../../directives/parallax';
 
 interface Skill { name: string; level: number; color: string; }
 interface SkillGroup { title: string; icon: string; color: string; skills: Skill[]; }
@@ -9,13 +7,11 @@ interface SkillGroup { title: string; icon: string; color: string; skills: Skill
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [CommonModule, TechIconsComponent, ParallaxDirective],
+  imports: [CommonModule],
   templateUrl: './skills.html',
   styleUrl: './skills.css'
 })
-export class SkillsComponent implements AfterViewInit, OnDestroy {
-  private observer: IntersectionObserver | null = null;
-  private barsAnimated = false;
+export class SkillsComponent {
 
   skillGroups: SkillGroup[] = [
     {
@@ -65,46 +61,4 @@ export class SkillsComponent implements AfterViewInit, OnDestroy {
   techBadges = [
     'JavaScript', 'SQL', 'Jira', 'GitLab'
   ];
-
-  ngAfterViewInit() {
-    this.setupObserver();
-  }
-
-  setupObserver() {
-    this.observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('#skills .reveal, #skills .reveal-left, #skills .reveal-right, #skills .reveal-scale')
-      .forEach(el => this.observer!.observe(el));
-
-    const skillsGrid = document.querySelector('.skills-grid');
-    if (skillsGrid) {
-      const barObs = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting && !this.barsAnimated) {
-          this.barsAnimated = true;
-          this.animateBars();
-          barObs.disconnect();
-        }
-      }, { threshold: 0.3 });
-      barObs.observe(skillsGrid);
-    }
-  }
-
-  animateBars() {
-    const bars = document.querySelectorAll('.skill-bar-fill');
-    bars.forEach((bar) => {
-      const el = bar as HTMLElement;
-      const target = el.dataset['level'] || '0';
-      el.style.width = target + '%';
-    });
-  }
-
-  ngOnDestroy() {
-    this.observer?.disconnect();
-  }
 }

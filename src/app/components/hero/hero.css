@@ -42,3 +42,29 @@
   .hero-art { aspect-ratio: 1.4; }
   .hero-name { font-size: clamp(2.7rem, 10vw, 4.5rem); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-inner > *, .hero-art {
+    animation: hero-enter 680ms cubic-bezier(.2, .75, .25, 1) backwards;
+  }
+  .hero-name { animation-delay: 50ms; }
+  .hero-role { animation-delay: 95ms; }
+  .hero-bio, .hero-tech-stack { animation-delay: 140ms; }
+  .hero-btns, .hero-meta { animation-delay: 185ms; }
+  .hero-art {
+    --enter-distance: 1.5rem;
+    animation-delay: 100ms;
+    animation-duration: 850ms;
+  }
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      translate: 0 var(--enter-distance, .65rem);
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}

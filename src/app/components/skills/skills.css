@@ -9,7 +9,7 @@
 .sg-skills { display: grid; gap: .75rem; }
 .skill-meta { display: flex; justify-content: space-between; gap: 1rem; font-size: .86rem; }
 .skill-percent { color: var(--muted); font-family: ui-monospace, monospace; }
-.skill-bar-track { margin-top: .35rem; height: .35rem; border-radius: 1rem; background: #eeeefa; overflow: hidden; }
+.skill-bar-track { margin-top: .35rem; height: .35rem; border-radius: 1rem; background: #eeeefa; overflow: clip; }
 .skill-bar-fill { height: 100%; border-radius: inherit; background: var(--blue); }
 .tech-badges-wrap { margin-top: 2rem; }
 .badges-title { font-weight: 750; margin-bottom: .6rem; }

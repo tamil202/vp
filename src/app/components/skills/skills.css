@@ -13,32 +13,15 @@
 .skill-group-card {
   --skill-tint: color-mix(in srgb, var(--skill-accent) 9%, white);
   min-width: 0;
-  padding: clamp(1rem, 2.6vw, 1.75rem);
+  overflow: clip;
   border: 1px solid var(--line);
   border-radius: 1.25rem;
   background: linear-gradient(155deg, var(--skill-tint), white 48%);
   box-shadow: 0 5px 0 #dbe2d0, 0 16px 24px -24px #365949;
 }
-.sg-header {
-  display: flex;
-  gap: .75rem;
-  align-items: center;
-  padding-bottom: 1rem;
-  margin-bottom: 1.15rem;
-  border-bottom: 1px solid var(--line);
-}
-.sg-icon {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  flex: none;
-  border-radius: .75rem;
-  background: white;
-  box-shadow: 0 3px 0 var(--line);
-}
-.sg-title { font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight: 750; letter-spacing: -.035em; }
-.sg-skills { display: grid; gap: .95rem 1.35rem; }
+.sg-header { min-height: 9rem; padding: 1rem; }
+.sg-title { font: 500 clamp(1.5rem, 3vw, 2.6rem)/1 var(--display-font); letter-spacing: -.035em; }
+.sg-skills { display: grid; gap: .95rem 1.35rem; padding: clamp(1rem, 2.6vw, 1.75rem); }
 .skill-meta { display: flex; align-items: baseline; justify-content: space-between; gap: .35rem .65rem; font-size: .87rem; }
 .skill-name { font-weight: 600; }
 .skill-percent { color: var(--skill-accent); font: 650 .75rem ui-monospace, monospace; flex: none; }
@@ -68,4 +51,17 @@
 }
 @media (max-width: 620px) {
   .skills-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.skills-header { min-height: clamp(16rem, 32vw, 28rem); padding: clamp(1rem, 4vw, 3rem); border-radius: 1rem; }
+.skills-header .skills-subtitle { color: #fff1da; }
+
+.skills-section { background: #e4e5d9; }
+.skills-header, .skill-group-card { border-radius: 0; }
+@media (min-width: 920px) {
+  .skills-grid { grid-template-columns: minmax(0, 1fr); }
+  .skill-group-card { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+  .skill-group-card:nth-child(even) { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+  .skill-group-card:nth-child(even) .sg-header { order: 1; }
+  .sg-skills { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; }
 }

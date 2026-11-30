@@ -4,11 +4,11 @@
   color-scheme: light;
   --display-font: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --nav-height: 4.5rem;
-  --paper: #f8f3e8;
-  --ink: #252c22;
+  --paper: #f6f3ea;
+  --ink: #24251f;
   --muted: #515647;
-  --accent: #93452e;
-  --line: #ddd2bd;
+  --accent: #9b3b27;
+  --line: #d8cebb;
   --panel: #fff;
   --tint: #efe8d9;
   --page: 76rem;
@@ -29,7 +29,7 @@ section p { line-height: 1.65; }
 .skip-link { position: fixed; inset: .75rem auto auto .75rem; z-index: 100; transform: translateY(-150%); background: white; padding: .75rem; }
 .skip-link:focus { transform: none; }
 .section-tag, .hero-greeting { color: var(--accent); font: 700 .75rem/1.3 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; }
-.section-title { margin: .35em 0 .2em; font: 500 clamp(2.75rem, 6.8vw, 6rem)/.96 var(--display-font); letter-spacing: -.06em; }
+.section-title { margin: .35em 0 .2em; font: 500 clamp(2.75rem, 7.6vw, 6.9rem)/.92 var(--display-font); letter-spacing: -.06em; }
 .gradient-text { color: var(--accent); }
 .btn-primary, .btn-secondary {
   display: inline-flex;
@@ -91,4 +91,98 @@ section p { line-height: 1.65; }
   }
   .btn-primary:active { translate: 0 3px; box-shadow: 0 1px 0 #633221; }
   .btn-secondary:active { translate: 0 2px; }
+}
+
+.section-title em { color: var(--accent); font-weight: inherit; }
+
+.image-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  overflow: clip;
+  color: #fff6e5;
+  background: #203a2e;
+}
+.scene-image {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+}
+.image-scene::before,
+.image-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.image-scene::before {
+  z-index: -2;
+  background: radial-gradient(ellipse at 80% 20%, #ffd59a4a, transparent 62%);
+  mix-blend-mode: screen;
+}
+.image-scene::after {
+  z-index: -1;
+  background: linear-gradient(0deg, #101e17f5, #101e1790 52%, #14271e30);
+}
+.scene-copy { min-width: 0; }
+.scene-copy .section-tag { color: #ffd09e; }
+.scene-copy .gradient-text, .scene-copy em { color: #ffd09e; }
+
+@supports (animation-timeline: view()) and (animation-range: cover) {
+  @media (prefers-reduced-motion: no-preference) {
+    .image-scene { view-timeline-name: --scene-scroll; }
+    .scene-image {
+      animation: scene-depth linear both;
+      animation-timeline: --scene-scroll;
+      animation-range: cover;
+    }
+    .image-scene::before {
+      animation: scene-light linear both;
+      animation-timeline: --scene-scroll;
+      animation-range: cover;
+    }
+    .scene-copy {
+      animation: scene-foreground linear both;
+      animation-timeline: --scene-scroll;
+      animation-range: cover;
+    }
+    @keyframes scene-depth {
+      from { transform: translateY(-10%) scale(1.24); }
+      to { transform: translateY(10%) scale(1.24); }
+    }
+    @keyframes scene-light {
+      from { transform: translate(12%, -8%) scale(1.2); opacity: .2; }
+      to { transform: translate(-12%, 10%) scale(1.2); opacity: .85; }
+    }
+    @keyframes scene-foreground {
+      from { translate: 0 1.25rem; }
+      to { translate: 0 -1.25rem; }
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scene-image { animation-range: entry 0% exit 100%; }
+    .hero-landscape .scene-image {
+      animation: opening-depth linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 85vh;
+    }
+    .hero-landscape .scene-copy {
+      animation: opening-foreground linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 85vh;
+    }
+    @keyframes opening-depth {
+      from { transform: scale(1.15) translateY(-4%); }
+      to { transform: scale(1.3) translateY(9%); }
+    }
+    @keyframes opening-foreground { to { translate: 0 -2.4rem; } }
+  }
 }

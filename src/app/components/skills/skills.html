@@ -1,11 +1,12 @@
 <section id="skills" class="skills-section">
   <!-- Section header -->
-  <div class="skills-header" data-reveal="in">
-    <div>
+  <div class="skills-header image-scene">
+    <img class="scene-image" src="/scenes/canopy.webp" alt="" width="750" height="500" loading="lazy">
+    <div class="scene-copy">
       <span class="section-tag">My Expertise</span>
-      <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+      <h2 class="section-title">Technical <em>Skills</em></h2>
       <p class="skills-subtitle">
-        Technologies I work with to build robust, scalable applications
+        The tools I use across frontend, backend, data, and development workflows.
       </p>
     </div>
   </div>
@@ -14,9 +15,10 @@
   <div class="skills-grid">
     @for (group of skillGroups; track group.title) {
       <article class="skill-group-card" data-reveal="up" [style.--skill-accent]="group.color">
-        <div class="sg-header">
-          <span class="sg-icon" aria-hidden="true">{{ group.icon }}</span>
-          <h3 class="sg-title">{{ group.title }}</h3>
+        <div class="sg-header image-scene">
+          <img class="scene-image" [src]="'/scenes/' + group.image + '.webp'" alt=""
+               width="750" height="500" loading="lazy">
+          <h3 class="sg-title scene-copy">{{ group.title }}</h3>
         </div>
         <div class="sg-skills">
           @for (skill of group.skills; track skill.name) {

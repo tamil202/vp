@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 interface Skill { name: string; level: number; }
-interface SkillGroup { title: string; icon: string; color: string; skills: Skill[]; }
+interface SkillGroup { title: string; image: string; color: string; skills: Skill[]; }
 
 @Component({
   selector: 'app-skills',
@@ -15,7 +15,7 @@ export class SkillsComponent {
 
   skillGroups: SkillGroup[] = [
     {
-      title: 'Frontend', icon: '🎨', color: '#346e61',
+      title: 'Frontend', image: 'frontend', color: '#346e61',
       skills: [
         { name: 'Angular', level: 92 },
         { name: 'TypeScript', level: 90 },
@@ -26,7 +26,7 @@ export class SkillsComponent {
       ]
     },
     {
-      title: 'Backend', icon: '⚙️', color: '#955130',
+      title: 'Backend', image: 'backend', color: '#955130',
       skills: [
         { name: 'NestJS', level: 88 },
         { name: 'Node.js', level: 85 },
@@ -37,7 +37,7 @@ export class SkillsComponent {
       ]
     },
     {
-      title: 'Database & DevOps', icon: '🗄️', color: '#536f37',
+      title: 'Database & DevOps', image: 'data', color: '#536f37',
       skills: [
         { name: 'MySQL', level: 87 },
         { name: 'Prisma ORM', level: 83 },
@@ -48,7 +48,7 @@ export class SkillsComponent {
       ]
     },
     {
-      title: 'AI Tools', icon: '🤖', color: '#934856',
+      title: 'AI Tools', image: 'ai', color: '#934856',
       skills: [
         { name: 'Claude Code', level: 90 },
         { name: 'Codex', level: 85 },

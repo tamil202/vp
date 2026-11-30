@@ -6,8 +6,7 @@ interface Project {
   subtitle: string;
   description: string;
   tech: string[];
-  color: string;
-  icon: string;
+  image: string;
   status: string;
 }
 
@@ -26,8 +25,7 @@ export class ProjectsComponent {
       subtitle: 'Universal Loan Review System',
       description: 'Enterprise-grade loan review platform for financial institutions. Streamlines the entire loan review lifecycle — from submission to approval — with automated workflows, document verification, compliance checks, and real-time status tracking built on Angular and NestJS.',
       tech: ['Angular', 'NestJS', 'MySQL', 'Prisma', 'JWT', 'TypeScript'],
-      color: '#f472b6',
-      icon: '🏦',
+      image: 'ulrs',
       status: 'Production'
     },
     {
@@ -35,8 +33,7 @@ export class ProjectsComponent {
       subtitle: 'Order Management — Mortgage · Deed · Loan Title',
       description: 'Comprehensive order management system handling mortgage processing, deed management, and loan title operations. Features real-time order tracking, multi-channel pipeline management, Redis-cached lookups, and Socket.io live status updates for high-volume title and deed workflows.',
       tech: ['Angular', 'NestJS', 'MySQL', 'Redis', 'Socket.io', 'RxJS'],
-      color: '#a855f7',
-      icon: '📋',
+      image: 'omn',
       status: 'Production'
     },
     {
@@ -44,8 +41,7 @@ export class ProjectsComponent {
       subtitle: 'Screen Management System',
       description: 'Full-featured screen and display management platform for enterprise environments. Enables centralized control, scheduling, and monitoring of screen assets across multiple locations, with a responsive Angular dashboard and high-performance NestJS backend API.',
       tech: ['Angular', 'NestJS', 'MySQL', 'Redis', 'Socket.io', 'TypeScript'],
-      color: '#8b5cf6',
-      icon: '🖥️',
+      image: 'screenate',
       status: 'Active'
     },
     {
@@ -53,8 +49,7 @@ export class ProjectsComponent {
       subtitle: 'Title Production Service for Automation',
       description: 'Automated title production server that streamlines document generation workflows for mortgage and deed processing. Features intelligent automation pipelines, real-time status tracking, and high-throughput API integrations for reliable production at scale.',
       tech: ['Angular', 'NestJS', 'MySQL', 'Redis', 'REST API', 'TypeScript'],
-      color: '#ec4899',
-      icon: '⚡',
+      image: 'tps',
       status: 'In Progress'
     }
   ];

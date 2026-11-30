@@ -1,43 +1,22 @@
 <section id="about" class="about-section">
   <div class="about-container">
-    <!-- Left: Profile visual -->
-    <div class="about-visual" data-reveal="right">
-      <div class="profile-frame" aria-hidden="true">
-        <span class="profile-initials">VP</span>
-      </div>
-      <!-- Quick contact card -->
-      <div class="contact-quick">
-        <a href="mailto:vishnukprahbak@gmail.com" class="contact-quick-item">
-          <span class="cq-icon">📧</span>
-          <span>vishnukprahbak&#64;gmail.com</span>
-        </a>
-        <div class="contact-quick-item">
-          <span class="cq-icon">📍</span>
-          <span>Tamil Nadu, India</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right: Content -->
-    <div class="about-content" data-reveal="left">
+    <div class="about-content" data-reveal="up">
       <div>
         <span class="section-tag">About Me</span>
         <h2 class="section-title">
-          Crafting Digital<br>
-          <span class="gradient-text">Experiences</span>
+          Engineering software <em>for real workflows.</em>
         </h2>
       </div>
 
       <p class="about-bio">
-        Full-stack Software Engineer with a passion for building scalable enterprise applications.
-        I specialize in <strong>Angular</strong> and <strong>NestJS</strong>, creating seamless
-        user experiences backed by robust, high-performance APIs.
+        I work across the stack, from reusable interfaces in <strong>Angular</strong>
+        to the <strong>NestJS</strong> services and data models that support them.
       </p>
 
       <p class="about-bio">
-        Currently working at <strong class="highlight-text">Stellar Innovation</strong> where I
-        design RESTful services, architect database schemas, and build reusable UI component libraries.
-        I take pride in writing clean, maintainable code with a focus on performance optimization.
+        At <strong>Stellar Innovation</strong>, I design REST APIs, model databases,
+        and build component libraries for enterprise applications. I focus on code
+        that teams can maintain and workflows that stay fast as usage grows.
       </p>
 
       <!-- Highlights grid -->
@@ -70,19 +49,28 @@
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- Stats row -->
-  <div class="about-stats">
-    @for (stat of stats; track $index) {
-      <div class="stat-card" data-reveal="up">
-        <span class="stat-icon">{{ stat.icon }}</span>
-        <div class="stat-number">
-          <span class="stat-val">{{ stat.value }}</span>
-          <span class="stat-suf">{{ stat.suffix }}</span>
+    <aside class="about-aside">
+      <div class="about-scene image-scene">
+        <img class="scene-image" src="/scenes/glade.webp" alt="" width="750" height="500" loading="lazy">
+        <div class="scene-copy about-stats">
+          @for (stat of stats; track stat.label) {
+            <div class="stat-card">
+              <span class="stat-number">{{ stat.value }}{{ stat.suffix }}</span>
+              <span class="stat-label">{{ stat.label }}</span>
+            </div>
+          }
         </div>
-        <span class="stat-label">{{ stat.label }}</span>
       </div>
-    }
+      <div class="contact-quick">
+        <a href="mailto:vishnukprahbak@gmail.com" class="contact-quick-item">
+          <span class="cq-icon">📧</span>
+          <span>vishnukprahbak&#64;gmail.com</span>
+        </a>
+        <div class="contact-quick-item">
+          <span class="cq-icon">📍</span>
+          <span>Tamil Nadu, India</span>
+        </div>
+      </div>
+    </aside>
   </div>
 </section>

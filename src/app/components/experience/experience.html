@@ -1,25 +1,24 @@
 <section id="experience" class="exp-section">
-  <!-- Header -->
-  <div class="exp-header" data-reveal="down">
-    <div>
+  <div class="experience-spread">
+  <header class="exp-header image-scene">
+    <img class="scene-image" src="/scenes/trail.webp" alt="" width="750" height="500" loading="lazy">
+    <div class="scene-copy">
       <span class="section-tag">My Journey</span>
-      <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
+      <h2 class="section-title">Work <em>Experience</em></h2>
     </div>
-  </div>
+  </header>
 
   <!-- Timeline -->
-  <div class="timeline-wrap">
+  <ol class="timeline-wrap">
 
     @for (exp of experiences; track $index) {
-      <div class="timeline-item">
+      <li class="timeline-item">
 
-        <!-- Card -->
+        <div class="exp-card-top">
+          <span class="exp-period">{{ exp.period }}</span>
+          <span class="exp-type">{{ exp.type }}</span>
+        </div>
         <div class="exp-card" data-reveal="up">
-          <!-- Top: period + type -->
-          <div class="exp-card-top">
-            <span class="exp-period">{{ exp.period }}</span>
-            <span class="exp-type">{{ exp.type }}</span>
-          </div>
 
           <!-- Role -->
           <h3 class="exp-role">{{ exp.role }}</h3>
@@ -50,7 +49,8 @@
             }
           </div>
         </div>
-      </div>
+      </li>
     }
+  </ol>
   </div>
 </section>

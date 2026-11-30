@@ -23,3 +23,14 @@ a.contact-card:hover { border-color: var(--accent); }
 .success-msg { display: flex; gap: .75rem; }
 @media (max-width: 740px) { .contact-body { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 425px) { .form-row { grid-template-columns: minmax(0, 1fr); } }
+
+.contact-section { padding: 0 0 clamp(3rem, 7vw, 6rem); }
+.contact-scene { min-height: clamp(19rem, 45vw, 38rem); padding: 3rem var(--gutter); align-items: center; text-align: center; }
+.contact-header { width: min(100%, 48rem); }
+.contact-tagline { color: #fff1db; }
+.contact-body { position: relative; margin: -1.2rem auto 0; width: min(calc(100% - var(--gutter) * 2), var(--page)); background: #f8f4e9; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 4vw, 3rem); }
+
+.contact-section { background: #25271f; }
+.contact-scene { min-height: clamp(20rem, 48vw, 42rem); text-align: left; align-items: end; padding-bottom: clamp(3rem, 8vw, 7rem); }
+.contact-header { width: min(100%, var(--page)); }
+.contact-body { border-radius: 0; }

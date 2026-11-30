@@ -1,48 +1,38 @@
 <section id="projects" class="projects-section">
-  <div class="proj-header">
-    <img class="pond-art" src="/autumn-pond.webp" alt="" width="950" height="1187" loading="lazy">
-    <div class="proj-heading">
+  <header class="projects-heading">
+    <div class="projects-heading-content" data-reveal="up">
       <span class="section-tag">My Work</span>
-      <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-      <p class="proj-subtitle">A collection of enterprise applications I've built and contributed to</p>
+      <h2 class="section-title">Featured <em>Projects</em></h2>
+      <p>Enterprise applications spanning loan review, order workflows, display management, and document automation.</p>
+      <nav class="project-index" aria-label="Jump to a project">
+        @for (project of projects; track project.name) {
+          <a [href]="'#project-' + project.image">{{ project.name }}</a>
+        }
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <div class="projects-details">
-    <div class="projects-grid">
-      @for (project of projects; track project.name) {
-        <div class="project-card"
-             [attr.data-reveal]="$even ? 'up' : 'in'">
-          <!-- Top row -->
-          <div class="card-top">
-            <div class="project-icon" [style.boxShadow]="'0 8px 20px ' + project.color + '33'">
-              <span>{{ project.icon }}</span>
-            </div>
-            <span class="project-status">
-              {{ project.status }}
-            </span>
-          </div>
+  @for (project of projects; track project.name) {
+    <article class="project-card" [id]="'project-' + project.image"
+             [attr.aria-labelledby]="'title-' + project.image">
+      <figure class="project-scene image-scene">
+        <img class="scene-image" [src]="'/scenes/' + project.image + '.webp'" alt=""
+             width="750" height="500" loading="lazy">
+        <figcaption class="scene-copy">
+          <span class="project-status">{{ project.status }}</span>
+        </figcaption>
+      </figure>
+      <div class="project-copy" data-reveal="up">
+        <h3 [id]="'title-' + project.image">{{ project.name }}</h3>
+        <p class="project-subtitle">{{ project.subtitle }}</p>
+        <p>{{ project.description }}</p>
+        <ul class="project-tech-wrap" aria-label="Technologies">
+          @for (tech of project.tech; track tech) {
+            <li>{{ tech }}</li>
+          }
+        </ul>
+      </div>
+    </article>
+  }
 
-          <!-- Content -->
-          <h3 class="project-name">{{ project.name }}</h3>
-          <p class="project-subtitle-text">{{ project.subtitle }}</p>
-          <p class="project-desc">{{ project.description }}</p>
-
-          <!-- Tech stack -->
-          <div class="project-tech-wrap">
-            @for (tech of project.tech; track tech) {
-              <span class="project-tech">{{ tech }}</span>
-            }
-          </div>
-
-        </div>
-      }
-    </div>
-
-    <!-- Coming soon notice -->
-    <div class="coming-soon">
-      <span class="cs-icon">✨</span>
-      <span>More projects coming soon...</span>
-    </div>
-  </div>
 </section>

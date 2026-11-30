@@ -1,10 +1,52 @@
 .exp-header, .timeline-wrap { max-width: var(--page); margin-inline: auto; }
-.timeline-wrap { display: grid; gap: 1.3rem; margin-top: 2rem; }
-.exp-card { padding: clamp(1.25rem, 4vw, 2.5rem); background: #fffbf2; border: 1px solid var(--line); border-radius: 1.15rem; box-shadow: 0 5px 0 #e9deca; }
-.exp-card-top, .exp-techs { display: flex; flex-wrap: wrap; gap: .55rem; }
-.exp-period, .exp-type, .exp-tech { border-radius: .45rem; padding: .28rem .55rem; background: var(--tint); color: #574437; font-size: .78rem; font-weight: 650; }
-.exp-role { margin-top: .85rem; font-size: clamp(1.4rem, 3vw, 2.3rem); line-height: 1.1; font-weight: 750; letter-spacing: -.045em; }
+.exp-header { min-height: clamp(17rem, 38vw, 33rem); padding: clamp(1.2rem, 5vw, 4rem); border-radius: 1rem; }
+.timeline-wrap { display: grid; gap: 1.5rem; margin-top: 2.25rem; list-style: none; padding: 0; }
+.timeline-item { display: grid; grid-template-columns: minmax(9rem, .36fr) minmax(0, 1fr); }
+.exp-card-top { position: relative; display: grid; align-content: start; gap: .5rem; border-right: 1px solid var(--line); padding: 1rem 1.2rem 1rem 0; }
+.exp-card-top::after {
+  position: absolute;
+  content: '';
+  top: 1.35rem;
+  right: -.29rem;
+  width: .55rem;
+  height: .55rem;
+  background: var(--accent);
+  border-radius: 50%;
+  outline: 4px solid var(--paper);
+}
+.exp-period { color: var(--accent); font-weight: 750; }
+.exp-type { color: var(--muted); font-size: .82rem; }
+.exp-card { margin-left: clamp(.9rem, 4vw, 3.5rem); padding: 1rem 0 1.5rem; border-bottom: 1px solid var(--line); }
+.exp-techs { display: flex; flex-wrap: wrap; gap: .55rem; }
+.exp-tech { border-radius: 2rem; padding: .28rem .55rem; background: var(--tint); color: #574437; font-size: .78rem; font-weight: 650; }
+.exp-role { font: 500 clamp(1.7rem, 3.6vw, 3rem)/1.04 var(--display-font); letter-spacing: -.045em; }
 .exp-company { display: flex; gap: .5rem; align-items: center; margin-top: .45rem; color: var(--muted); }
 .exp-group-label { margin-top: 1rem; font-weight: 750; color: var(--accent); }
 .exp-points { margin: .65rem 0 1rem; padding-left: 1.2rem; list-style: disc; color: var(--muted); }
 .exp-points li + li { margin-top: .35rem; }
+@media (max-width: 620px) {
+  .timeline-item { grid-template-columns: minmax(0, 1fr); }
+  .exp-card-top { display: flex; align-items: baseline; flex-wrap: wrap; border-right: 0; padding: 0; }
+  .exp-card-top::after { display: none; }
+  .exp-card { margin-left: 0; }
+}
+
+.experience-spread { max-width: var(--page); margin-inline: auto; }
+@media (min-width: 1000px) {
+  .experience-spread { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .exp-header { position: sticky; top: calc(var(--nav-height) + 1.35rem); width: 100%; min-height: min(65svh, 35rem); margin: 0; }
+  .timeline-wrap { margin: 0; }
+  .timeline-item { grid-template-columns: minmax(0, 1fr); }
+  .exp-card-top { display: flex; gap: .85rem; align-items: baseline; padding: 0; border: 0; }
+  .exp-card-top::after { display: none; }
+  .exp-card { margin: 0; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+    .experience-spread { view-timeline-name: --experience-spread; }
+    .exp-header .scene-image, .exp-header::before, .exp-header .scene-copy {
+      animation-timeline: --experience-spread;
+    }
+  }
+}

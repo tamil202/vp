@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import emailjs from '@emailjs/browser';
+import { TechIconsComponent } from '../tech-icons/tech-icons';
+import { ParallaxDirective } from '../../directives/parallax';
 
 // ─── EmailJS config ───────────────────────────────────────────────
 // 1. Sign up free at https://www.emailjs.com
@@ -18,11 +20,12 @@ const EJ_PUBLIC   = 'YOUR_PUBLIC_KEY';
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TechIconsComponent, ParallaxDirective],
   templateUrl: './contact.html',
   styleUrl: './contact.css'
 })
-export class ContactComponent {
+export class ContactComponent implements AfterViewInit, OnDestroy {
+  private observer: IntersectionObserver | null = null;
 
   sent    = false;
   sending = false;
@@ -38,6 +41,17 @@ export class ContactComponent {
   socials = [
     { icon: 'LI', label: 'LinkedIn', color: '#0ea5e9', href: 'https://www.linkedin.com/in/vishnuprabhak' }
   ];
+
+  ngAfterViewInit() {
+    this.observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('#contact .reveal, #contact .reveal-left, #contact .reveal-right')
+      .forEach(el => this.observer!.observe(el));
+  }
 
   async onSubmit() {
     if (!this.form.name || !this.form.email || !this.form.message) return;
@@ -88,5 +102,9 @@ export class ContactComponent {
       this.sent = false;
       this.form = { name: '', email: '', subject: '', message: '' };
     }, 4000);
+  }
+
+  ngOnDestroy() {
+    this.observer?.disconnect();
   }
 }

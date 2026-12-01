@@ -21,10 +21,10 @@ import { FooterComponent } from '../../components/footer/footer';
   ],
   template: `
     <app-hero></app-hero>
-    <app-projects></app-projects>
     <app-about></app-about>
     <app-skills></app-skills>
     <app-experience></app-experience>
+    <app-projects></app-projects>
     <app-contact></app-contact>
     <app-footer></app-footer>
   `

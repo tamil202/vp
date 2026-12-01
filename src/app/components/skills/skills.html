@@ -1,12 +1,19 @@
 <section id="skills" class="skills-section">
+  <div class="skills-bg" aria-hidden="true" [appParallax]="0.2">
+    <div class="sk-orb sk-orb-1"></div>
+    <div class="sk-orb sk-orb-2"></div>
+  </div>
+
+  <app-tech-icons variant="skills"></app-tech-icons>
+
   <!-- Section header -->
-  <div class="skills-header image-scene">
-    <img class="scene-image" src="/scenes/canopy.webp" alt="" width="750" height="500" loading="lazy">
-    <div class="scene-copy">
+  <div class="skills-header">
+    <div class="reveal">
       <span class="section-tag">My Expertise</span>
-      <h2 class="section-title">Technical <em>Skills</em></h2>
+      <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+      <div class="section-divider center"></div>
       <p class="skills-subtitle">
-        The tools I use across frontend, backend, data, and development workflows.
+        Technologies I work with to build robust, scalable applications
       </p>
     </div>
   </div>
@@ -14,11 +21,10 @@
   <!-- Skills grid -->
   <div class="skills-grid">
     @for (group of skillGroups; track group.title) {
-      <article class="skill-group-card" data-reveal="up" [style.--skill-accent]="group.color">
-        <div class="sg-header image-scene">
-          <img class="scene-image" [src]="'/scenes/' + group.image + '.webp'" alt=""
-               width="750" height="500" loading="lazy">
-          <h3 class="sg-title scene-copy">{{ group.title }}</h3>
+      <div class="skill-group-card reveal-scale" [style.transitionDelay]="(0.15 * $index) + 's'">
+        <div class="sg-header">
+          <span class="sg-icon">{{ group.icon }}</span>
+          <h3 class="sg-title">{{ group.title }}</h3>
         </div>
         <div class="sg-skills">
           @for (skill of group.skills; track skill.name) {
@@ -27,20 +33,21 @@
                 <span class="skill-name">{{ skill.name }}</span>
                 <span class="skill-percent">{{ skill.level }}%</span>
               </div>
-              <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-track">
                 <div class="skill-bar-fill"
-                     [style.width.%]="skill.level">
+                     [attr.data-level]="skill.level"
+                     [style.background]="'linear-gradient(90deg,' + skill.color + ', ' + group.color + ')'">
                 </div>
               </div>
             </div>
           }
         </div>
-      </article>
+      </div>
     }
   </div>
 
   <!-- Additional tech badges -->
-  <div class="tech-badges-wrap" data-reveal="in">
+  <div class="tech-badges-wrap reveal">
     <h3 class="badges-title">Also Working With</h3>
     <div class="tech-badges">
       @for (badge of techBadges; track badge) {

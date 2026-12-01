@@ -1,28 +1,54 @@
-<section id="home" class="hero-section" tabindex="-1">
+<section id="home" class="hero-section">
+  <!-- Animated background blobs -->
+  <div class="hero-bg" [appParallax]="0.12">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <app-tech-icons variant="hero"></app-tech-icons>
+
+  <!-- Floating particles -->
+  <div class="particles-wrap" aria-hidden="true">
+    @for (p of particles; track $index) {
+      <span class="particle"
+        [style.left.%]="p.x"
+        [style.top.%]="p.y"
+        [style.fontSize.px]="p.size"
+        [style.color]="p.color"
+        [style.animationDelay.s]="p.delay"
+        [style.animationDuration.s]="p.duration">
+        {{ p.shape }}
+      </span>
+    }
+  </div>
+
+  <!-- Decorative rings -->
+  <div class="deco-ring ring-a" aria-hidden="true"></div>
+  <div class="deco-ring ring-b" aria-hidden="true"></div>
+  <div class="deco-grid" aria-hidden="true"></div>
+
+  <!-- Content -->
   <div class="hero-content">
     <div class="hero-inner">
-      <p class="hero-role">Full-stack Software Engineer</p>
+      <span class="hero-greeting">✨ Hello, I'm</span>
 
-      <h1 class="hero-name">Vishnuprabha</h1>
+      <h1 class="hero-name">
+        @for (letter of nameLetters; track $index) {
+          <span class="name-char" [class.space]="letter === ' '">{{ letter }}</span>
+        }
+      </h1>
 
+      <div class="hero-typewriter">
+        <span class="type-prefix">I am a&nbsp;</span>
+        <span class="typed-text">{{ typedText }}</span>
+        <span class="cursor-blink">|</span>
+      </div>
 
-      <a class="hero-explore" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-    </div>
-  </div>
-  <div class="hero-landscape image-scene">
-    <img class="scene-image" src="/autumn-ridge.webp" alt="" width="1600" height="900" fetchpriority="high">
-    <div class="scene-copy hero-image-links">
-      <a class="btn-secondary" href="/Vishnuprabha-Resume.pdf" download>Download résumé</a>
-      <a class="btn-secondary" href="#about">About Me</a>
-    </div>
-  </div>
-</section>
-<div class="hero-intro">
-  <div class="hero-intro-inner">
-    <div>
       <p class="hero-bio">
-        I build enterprise web applications with Angular and NestJS, pairing
-        accessible interfaces with APIs designed for performance.
+        Full-stack Software Engineer specializing in Angular &amp; NestJS — building
+        enterprise-grade web applications with elegant UIs and high-performance APIs.
       </p>
 
       <div class="hero-tech-stack">
@@ -33,8 +59,20 @@
         <span class="tech-badge">Socket.io</span>
       </div>
 
-    </div>
-    <div class="hero-actions">
+      <div class="hero-btns">
+        <button class="btn-primary" (click)="scrollToProjects()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          View Projects
+        </button>
+        <a class="btn-secondary" href="/Vishnuprabha-Resume.pdf" download="Vishnuprabha-Resume.pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Resume
+        </a>
+        <button class="btn-secondary" (click)="scrollToAbout()">
+          About Me →
+        </button>
+      </div>
+
       <!-- Location & contact row -->
       <div class="hero-meta">
         <span class="meta-item">
@@ -49,5 +87,39 @@
       </div>
     </div>
 
+    <!-- Right side avatar -->
+    <div class="hero-avatar-wrap">
+      <div class="avatar-rings">
+        <div class="avatar-ring ring-outer"></div>
+        <div class="avatar-ring ring-middle"></div>
+        <div class="avatar-ring ring-inner"></div>
+      </div>
+      <div class="avatar-core">
+        <span class="avatar-initials">VP</span>
+        <div class="avatar-sparkles">
+          <span class="avspark s1">✦</span>
+          <span class="avspark s2">✧</span>
+          <span class="avspark s3">★</span>
+          <span class="avspark s4">✿</span>
+        </div>
+      </div>
+      <div class="avatar-float-badge b1">
+        <span>⚡</span> Angular
+      </div>
+      <div class="avatar-float-badge b2">
+        <span>🚀</span> NestJS
+      </div>
+      <div class="avatar-float-badge b3">
+        <span>🗄️</span> MySQL
+      </div>
+    </div>
   </div>
-</div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator" (click)="scrollToAbout()">
+    <div class="scroll-mouse">
+      <div class="scroll-dot"></div>
+    </div>
+    <span>Scroll Down</span>
+  </div>
+</section>

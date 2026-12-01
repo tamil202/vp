@@ -1,4 +1,8 @@
-<a class="skip-link" href="#home">Skip to content</a>
+@if (showPreloader) {
+  <app-preloader (done)="showPreloader = false"></app-preloader>
+}
+<div class="cursor" #cursor></div>
+<div class="cursor-follower" #cursorFollower></div>
 <app-navbar></app-navbar>
 <main>
   <router-outlet></router-outlet>

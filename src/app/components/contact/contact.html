@@ -1,21 +1,31 @@
 <section id="contact" class="contact-section">
-  <div class="contact-scene image-scene">
-    <img class="scene-image" src="/scenes/lake.webp" alt="" width="750" height="500" loading="lazy">
-    <header class="contact-header scene-copy">
+  <div class="contact-bg" aria-hidden="true" [appParallax]="0.18">
+    <div class="c-orb c-orb-1"></div>
+    <div class="c-orb c-orb-2"></div>
+  </div>
+
+  <app-tech-icons variant="contact"></app-tech-icons>
+
+  <!-- Header -->
+  <div class="contact-header">
+    <div class="reveal">
       <span class="section-tag">Get In Touch</span>
-      <h2 class="section-title">Let's <em>Connect</em></h2>
+      <h2 class="section-title">Let's <span class="gradient-text">Connect</span></h2>
+      <div class="section-divider center"></div>
       <p class="contact-tagline">
-        Available for full-time roles, contract work, and freelance collaborations.
+        Open to exciting opportunities, collaborations, and interesting projects
       </p>
-    </header>
+    </div>
   </div>
 
   <div class="contact-body">
     <!-- Left: Info -->
-    <div class="contact-info-col" data-reveal="up">
+    <div class="contact-info-col reveal-left">
       <div class="info-intro">
         <p>
-          Get in touch about a role, a project, or a technical collaboration.
+          I'm currently open to new opportunities and always excited to discuss
+          innovative projects. Whether you have a question, a collaboration idea,
+          or just want to say hello — feel free to reach out!
         </p>
       </div>
 
@@ -64,7 +74,7 @@
     </div>
 
     <!-- Right: Form -->
-    <div class="contact-form-col" data-reveal="up">
+    <div class="contact-form-col reveal-right">
       <div class="form-card">
         <h3 class="form-title">Send a Message ✨</h3>
 
